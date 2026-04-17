@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: pedantic-kirch-ab43699d8e-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-2e35cb-coll-30484afe48074f5bb356956d657e0c31/ # e.g. /infallible-naveen-... pedantic-kirch-ab43699d8e/
+  scaleTargetRef:
+    name: pedantic-kirch-ab43699d8e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: pedantic-kirch-ab43699d8e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
